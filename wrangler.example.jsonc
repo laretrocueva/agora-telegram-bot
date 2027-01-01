@@ -1,0 +1,33 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "telegram-catalog-bot",
+  "main": "src/index.ts",
+  "compatibility_date": "2027-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  },
+  "triggers": {
+    "crons": ["*/5 * * * *"]
+  },
+  "kv_namespaces": [
+    {
+      "binding": "BOT_STATE",
+      "id": "REEMPLAZA_CON_TU_KV_NAMESPACE_ID"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  }
+  // Secrets (configure with `npx wrangler secret put <NAME>`):
+  // - TELEGRAM_BOT_TOKEN: Token from @BotFather
+  // - TELEGRAM_WEBHOOK_SECRET: Random secret string to verify Telegram webhook requests
+}
